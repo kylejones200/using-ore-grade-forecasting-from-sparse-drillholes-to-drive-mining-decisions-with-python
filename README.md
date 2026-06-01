@@ -11,14 +11,7 @@ Every mining operation is built on grade estimates derived from sparse sampling.
 
 Mining companies use grade forecasting to estimate mineral resources and ore reserves for regulatory reporting and financing and optimize pit shell designs to maximize net present value
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
