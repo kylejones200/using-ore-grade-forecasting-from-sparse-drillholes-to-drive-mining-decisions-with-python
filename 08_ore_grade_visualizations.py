@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from scipy.spatial.distance import cdist
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
 from sklearn.model_selection import cross_val_predict
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -259,7 +261,7 @@ def create_main_visualization(plot: bool = False):
         ax3.set_ylabel("Frequency", fontsize=10)
         ax3.legend(loc="upper right", frameon=False, fontsize=9)
         # Save
-        signalplot.save("08_ore_grade_main.png")
+        plt.savefig("08_ore_grade_main.png")
     logger.info("✓ Created: 08_ore_grade_main.png")
 
 
@@ -383,13 +385,12 @@ def create_accuracy_visualization(plot: bool = False):
         ax2.set_ylabel("Frequency", fontsize=10)
         ax2.legend(loc="upper left", frameon=False, fontsize=9)
         # Save
-        signalplot.save("08_ore_grade_accuracy.png")
+        plt.savefig("08_ore_grade_accuracy.png")
     logger.info("✓ Created: 08_ore_grade_accuracy.png")
 
 
 def main():
     """Generate all visualizations."""
-    signalplot.apply(font_family="serif")
     logger.info("ORE GRADE FORECASTING - VISUALIZATION GENERATION")
     logger.info()
     # Set serif font globally

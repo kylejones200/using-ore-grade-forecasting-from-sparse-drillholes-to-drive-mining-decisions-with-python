@@ -1,12 +1,14 @@
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import signalplot
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, WhiteKernel
 from sklearn.model_selection import train_test_split
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -261,7 +263,6 @@ def create_model_comparison_plot(plot: bool = False):
 
 def main():
     """Generate all visualizations for Blog 11."""
-    signalplot.apply(font_family="serif")
     logger.info("Blog 11: Ore Grade ML - Visualizations")
     logger.info()
     create_main_spatial_prediction_plot()
